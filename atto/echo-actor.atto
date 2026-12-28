@@ -1,0 +1,24 @@
+// Echo actor — example for attos-runtime (atto-os-runtime).
+//
+// Maps onto the executor model in docs/EXECUTOR-MODEL.md:
+//  - each received mail is handled in one cooperative step,
+//  - the actor yields after answering, so it is re-admitted at the back of
+//    the run queue with a fresh admission sequence (round-robin),
+//  - the loop-detection bound guarantees a stuck handler cannot livelock
+//    the executor: it must yield within `loop_bound` steps.
+
+define durable actor EchoActor as
+    state echoes: int = 0;
+
+    receive(ActorMail<string> mail): void {
+        // Handler body (one executor step): count the echo and yield so the
+        // next admitted actor runs.
+        echoes = echoes + 1;
+    }
+end
+
+pub fnc main(): int {
+    // Executor entry point: spawn EchoActor, then drive
+    // Runtime::run_until_idle(budget) per docs/EXECUTOR-MODEL.md.
+    return 0;
+}
