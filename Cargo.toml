@@ -6,3 +6,6 @@ description = "Deterministic cooperative executor for AttoOS actors (foundation 
 license = "Apache-2.0"
 
 [dependencies]
+
+[dev-dependencies]
+attos-scheduler = { git = "https://github.com/atto-os/atto-os-scheduler", rev = "3bca80ee384d4f8f7e079e212e6cad3ee823b9c0" }
